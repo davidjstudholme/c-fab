@@ -1,0 +1,10 @@
+name: c-fab-assembly
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - spades
+  - seqkit
+  - fastqc
+  - kmer-jellyfish

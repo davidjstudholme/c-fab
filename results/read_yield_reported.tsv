@@ -1,0 +1,4 @@
+file	num_seqs	sum_len	min_len	avg_len	max_len	N50
+12388_C_fab_S629_R1_001.fastq.gz	6819866	934084524	35	137.0	150	149
+12388_C_fab_S629_R2_001.fastq.gz	6819866	934981138	35	137.1	150	149
+12388_C_fab_PBM97466_pass_dtrim_filtlong.fastq.gz	1163	3596372	500	3092.3	34074	4851

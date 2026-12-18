@@ -1,0 +1,4 @@
+sample	platform	library	file	preprocessing_status
+C_fab	Illumina	paired-end R1	12388_C_fab_S629_R1_001.fastq.gz	facility-delivered; exact preprocessing to confirm
+C_fab	Illumina	paired-end R2	12388_C_fab_S629_R2_001.fastq.gz	facility-delivered; exact preprocessing to confirm
+C_fab	Oxford Nanopore	long reads	12388_C_fab_PBM97466_pass_dtrim_filtlong.fastq.gz	pass, dtrim and Filtlong indicated by filename; tools/settings to confirm

@@ -1,0 +1,43 @@
+# Handover — C_fab
+
+Updated 2026-12-18. Latest confirmed biological result: 1.869 Gb Illumina plus 3.596 Mb filtered Nanopore. No genome assembly has been run yet. Data links already exist at repository root on the Linux server.
+
+## First session
+
+```bash
+cd ~/PROJECTS/c-fab
+git status -sb
+git pull --ff-only
+git check-ignore -v -- *.fastq.gz
+ls -lhL -- *.fastq.gz
+nproc
+free -h
+df -h .
+conda env create -f environments/assembly.yml
+conda activate c-fab-assembly
+conda list --explicit > results/assembly_environment_linux_explicit.txt
+THREADS=8 bash scripts/01_read_qc.sh
+cat results/read_stats.tsv
+```
+
+If any FASTQ symlink is already tracked, stop and review `git ls-files -- '*.fastq.gz'` before committing; .gitignore cannot untrack an existing file. Never force-add reads. If using an existing environment, record it separately and ensure the required tools are available.
+
+Check available RAM, CPU and disk, and change the resource limits to suit the server and other jobs. Defaults are 8 threads and 32 GB SPAdes RAM limit, not a statement of the server's capacity. Do not run two jobs simultaneously unless there is sufficient aggregate memory. Use a persistent terminal session (e.g. tmux) for long jobs.
+
+## Next analyses
+
+```bash
+# Local scratch for uncompressed reads and Jellyfish database: allow several GB.
+THREADS=8 bash scripts/02_kmers.sh
+# After reviewing QC/coverage, run the initial baseline.
+THREADS=8 MEM_GB=32 bash scripts/03_assemble.sh illumina
+# Run after baseline (or parallel only if resources permit).
+THREADS=8 MEM_GB=32 bash scripts/03_assemble.sh hybrid
+bash scripts/04_assembly_stats.sh
+```
+
+For a pre-Filtlong alternative, first record provenance and compute SeqKit stats, then run `bash scripts/03_assemble.sh hybrid-alt /path/to/alternate.fastq.gz`. For explicit isolate mode, use `ISOLATE=1` on both matched branches; the outputs get separate names. Scripts refuse to overwrite existing assembly directories; preserve failed outputs and inspect logs before rerunning.
+
+Inspect FastQC HTML reports in work/fastqc; the k-mer histogram is results/illumina_k21.histo. Evaluate GenomeScope model fit rather than assuming ploidy. Share the read statistics, histogram, summary assembly statistics and any errors in the next discussion. Before committing, use `git status --short` and stage only intended small text outputs, not raw reads or intermediate files. The exact environment export is useful for repeatability; inspect it for any local/private URLs before publishing. Detailed log files stay local; preserve the SPAdes params/log, and summarise exact executed command/parameters in docs/methods.md without private paths.
+
+Future steps: QUAST, BUSCO, read mapping and taxonomic screening; add scripts after reviewing the assemblies. No final assembly or species determination is claimed.
