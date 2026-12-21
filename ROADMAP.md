@@ -14,6 +14,10 @@ Primary objective: investigate heterozygosity and ploidy-related genomic pattern
 - [x] Fit haploid and diploid GenomeScope models; archive summaries, plots and exact package version. Provisional diploid-model heterozygosity ~0.464%; see [results and caveats](docs/methods.md).
 - [ ] On resumption, assess model plots and consider Smudgeplot; independently validate heterozygosity and ploidy.
 - [ ] Map short reads to a same-species reference and the provisional de novo assembly; examine variant allele balance, callable heterozygous SNP density, coverage and candidate LOH windows.
+- [x] Record historical haploid-isolate description, biological hypothesis and [literature context](docs/heterozygosity_biological_context.md).
+- [ ] Confirm species identity and culture provenance; review the MAT locus and complementary mating types.
+- [ ] Inventory public raw-read data for independent same-species isolates and compare heterozygosity, allele balance and depth using a common pipeline; review older taxonomic literature to establish novelty.
+- [ ] If cultures are available, assess independently purified single-colony isolates and measure DNA content by flow cytometry with suitable controls.
 - [ ] Determine whether improved long-read sequencing is needed for haplotype phasing after short-read assessment; consider independent ploidy measurement.
 - [x] Run standard Illumina-only and hybrid SPAdes; verify recorded exact versions and commands before write-up.
 - [x] Compare Illumina isolate mode and standard assemblies; see [initial comparison](docs/assembly_comparison_2026-12-21.md).
