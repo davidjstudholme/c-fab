@@ -8,7 +8,8 @@ Primary objective: investigate heterozygosity and ploidy-related genomic pattern
 - [x] Quantify data yield; record initial read statistics.
 - [x] Protect data with .gitignore; version reproducible workflow and handover.
 - [x] Create dedicated assembly environment; explicit export reported locally (review before publishing).
-- [ ] Reproduce SeqKit statistics and inspect FastQC; verify source preprocessing and input checksums.
+- [x] Recover the facility's project 12388 preparation/QC records, record Illumina and Nanopore methods and C_fab-specific statistics, and reconcile core read yields with local SeqKit reports. See [facility methods and QC](docs/sequencing_facility_12388.md).
+- [ ] Confirm input checksums, retrieve remaining plot-level QC, investigate composition screening discrepancies and obtain outstanding DNA extraction/pre-filter long-read information.
 - [ ] Obtain original or adapter-trimmed pre-Filtlong Nanopore reads if possible; do not delay baseline assembly.
 - [x] Count and validate 21-mers (Jellyfish k21 histogram and validation committed in 6281066).
 - [x] Fit haploid and diploid GenomeScope models; archive summaries, plots and exact package version. Provisional diploid-model heterozygosity ~0.464%; see [results and caveats](docs/methods.md).
