@@ -4,6 +4,10 @@ Updated 2026-12-21. **PAUSED at the owner's request.** Three SPAdes assemblies, 
 
 **Restart point:** no new analyses are required during the pause. BUSCO was last reported running; its results have not been supplied or interpreted. Retain outputs if it finishes. When resuming, inspect GenomeScope plots and BUSCO results, then test heterozygosity using Illumina mapping, allele balance, callable SNP density and depth. Recover original long reads or seek better long-read data only if needed for phasing. Preserve local reads, assemblies and logs; do not rerun completed steps.
 
+## Biological context and future research
+
+A historical species account from Kurtzman (2011) describes the species as heterothallic and reports that natural isolates known then were haploid. The potential heterozygosity signal motivates testing whether C_fab is a stable heterozygous diploid and whether this occurs in other natural isolates. See [biological context, references and prioritised validation plan](docs/heterozygosity_biological_context.md). First assess bulk-read allele balance and depth, culture purity and sequence-based species identity; then compare the MAT region, publicly available reads from other isolates, and, if feasible, independently purified colonies and flow cytometry. No priority claim is warranted yet. The project remains paused.
+
 ## Historical first session
 
 ```bash
