@@ -31,6 +31,10 @@ A heterozygosity estimate of ~0.46% is compatible with mating between divergent 
 
 Published lengths and strain accessions are documented in [species_reference_genomes.md](species_reference_genomes.md). Bonthong et al. (2025, [DOI](https://doi.org/10.3390/jof11060453)) do not explicitly report ploidy or heterozygosity analyses for TBRC 4498. Assembly lengths do not measure cellular DNA content; collapse of homologues, retained haplotigs, repeats, contamination and missing sequence can affect comparisons. The discrepancy between model and published assembly lengths merits investigation but is not evidence of diploidy.
 
+## Sequencing facility QC and species evidence
+
+The recovered [project 12388 facility records](sequencing_facility_12388.md) provide supportive short-read composition evidence (950/1,000 records assigned to C. fabianii against 2020 nt), but the ONT composition chart is dominated by no hits (1,137/1,163). This does not resolve culture purity or explain the k-mer bimodality. Independent read-level taxonomy and mapping remain essential. The retained ONT reads have mean NanoPlot quality Q22.8; the limiting feature for phasing is yield rather than obviously low retained-read quality.
+
 ## Competing explanations and discriminating evidence
 
 | Hypothesis | Evidence to look for |
