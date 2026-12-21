@@ -20,12 +20,16 @@ Before analysis verify strain metadata, assembly versions, quality and provenanc
 
 Bonthong et al. (2025), J. Fungi 11:453, [doi:10.3390/jof11060453](https://doi.org/10.3390/jof11060453), report 12,320,282 bp at 43% GC for TBRC 4498, and approximately 12.3 Mb at 44.4% GC for strains YJS4271 and 65. They used SPAdes 3.15.4 with 500 bp minimum contig length and reference-guided scaffolding (RagTag 2.1.0, JOY008). Their paper reports 77 contigs; NCBI currently lists GCA_050575385.1 at chromosome level with 11 genomic sequences. Do not treat the article's de novo contiguity metrics and deposited reference-guided assembly metrics as interchangeable. The present C_fab standard Illumina assembly totals 12,384,697 bp at >=500 bp, and standard hybrid 12,481,976 bp. Similarity of size is encouraging but not evidence of taxonomic identity or completeness alone.
 
+## Ploidy and mating-type context
+
+Kurtzman (2011), [The Yeasts, chapter 42](https://doi.org/10.1016/B978-0-444-52149-1.00042-2), described *Lindnera fabianii* as heterothallic with only haploid natural isolates known at the time. The complementary mating types are NRRL Y-1871 (CBS 5640) and NRRL Y-1873 (CBS 5641). Include Y-1873 in a future reference/data inventory if a suitable sequence dataset exists; availability has not been verified. Published assembly sizes do not establish ploidy. Inspect public raw-read availability for the panel above and assess within-isolate heterozygosity in a comparable pipeline. See [biological interpretation and validation plan](heterozygosity_biological_context.md).
+
 ## Next steps
 
 - Use a compatible Saccharomycetes BUSCO lineage for all C_fab candidates and reference(s), alongside any broader fungal BUSCO already running. Record dataset release and settings.
 - Download versioned references and compute assembly-to-assembly alignments with reciprocal coverage, sequence identity and length distribution of unaligned C_fab contigs; verify rDNA/ITS identity against type material. Do not apply bacterial ANI species thresholds to yeast.
 - Assess contamination, alternate haplotypes and read support before filtering; distinguish genuine divergent or accessory sequence from unsupported fragments.
 - Consider separate reference-guided scaffolding only after independent de novo quality assessment, retaining unscaffolded assemblies and documenting reference bias.
-- Revisit the usable Nanopore yield and independently interpret the k21 spectrum against the ~12.3 Mb expectation.
+- Review the completed k21/GenomeScope results against the ~12.3 Mb expectation; revisit usable Nanopore yield only if needed for haplotype phasing.
 
 No reference genomes have yet been downloaded or aligned on the Linux server.
