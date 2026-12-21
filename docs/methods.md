@@ -6,13 +6,44 @@ An environmental fungal isolate provisionally designated C_fab was sequenced usi
 
 At the Linux server, the three FASTQ files were linked into the repository root as symbolic links, without copying or committing read data. The paired Illumina FASTQ files contained 6,819,866 reads each, with 934,084,524 and 934,981,138 bases respectively. The available trimmed/filtered Nanopore FASTQ contained 1,163 reads totalling 3,596,372 bases (read N50 4,851 bp; longest read 34,074 bp). These statistics were obtained using `seqkit stats -a -T *.fastq.gz | tee read_stats.tsv` (SeqKit version not yet recorded for the original run). The reported core metrics are transcribed into [read_yield_reported.tsv](../results/read_yield_reported.tsv); the terminal transcript was incomplete for some quality fields, which are not transcribed. Matching mate counts alone do not establish pairing or read quality.
 
-At 40 Mb hypothetical genome size, nominal coverage is 46.7× Illumina and 0.09× Nanopore prior to correction for non-target DNA. The actual nuclear genome size and ploidy are unknown. A search for files matching C_fab in the Nanopore preprocessing directory located only the filtered file; earlier data may exist elsewhere.
+Relative to the approximately 12.3 Mb published same-species reference, nominal coverage is ~152× Illumina and ~0.29× filtered Nanopore, before correction for non-target DNA. The actual nuclear genome size and ploidy remain unresolved. A search for files matching C_fab in the Nanopore preprocessing directory located only the filtered file; earlier data may exist elsewhere.
 
-## Planned (not yet performed)
+## Completed: assemblies and k-mer profiling (19–21 December 2026)
+
+Three SPAdes assemblies were produced: standard Illumina-only, Illumina with `--isolate`, and standard hybrid. See [assembly comparison](assembly_comparison_2026-12-21.md) for reported statistics and interpretation. The standard Illumina assembly is the provisional baseline; no final assembly has been selected. The owner's species identification and comparative references are recorded in [species_reference_genomes.md](species_reference_genomes.md).
+
+Canonical 21-mers were counted from both Illumina mates using Jellyfish 2.3.1 (`THREADS=8 bash scripts/02_kmers.sh`). An earlier incomplete database was rejected and the corrected spectrum committed in 6281066. The count of valid ACGT windows independently calculated from the inputs matched the Jellyfish total exactly (1,593,398,719; 34,624,221 distinct k-mers). See [histogram](../results/illumina_k21.histo) and [validation](../results/jellyfish_k21_validation.tsv). Peaks at multiplicities 55 and 110 are consistent with a heterozygous diploid model but not diagnostic of ploidy.
+
+GenomeScope was run in `c-fab-genomescope` using Bioconda package `genomescope2` 2.1.0 (build `py313r44hdfd78af_0`; executable reports GenomeScope 2.0):
+
+```bash
+conda activate c-fab-genomescope
+genomescope2 -i results/illumina_k21.histo -o results/genomescope_diploid -k 21 -p 2
+genomescope2 -i results/illumina_k21.histo -o results/genomescope_haploid -k 21 -p 1
+```
+
+Both runs converged; the original summaries, model and progress files and plots are archived in commit 086be19.
+
+| Model output | Diploid (p=2) | Haploid (p=1) |
+|---|---:|---:|
+| Heterozygosity | 0.455383–0.471877% | 0% (fixed by assumption) |
+| Estimated haploid genome length (bp) | 13,929,555–13,945,067 | 13,040,601–13,079,050 |
+| Repeat length (bp) | 2,472,026–2,474,778 | 2,253,231–2,259,875 |
+| Unique length (bp) | 11,457,530–11,470,288 | 10,787,370–10,819,176 |
+| Model fit | 86.4069–93.8397% | 84.3958–92.3408% |
+| Model-estimated read error | 0.077878% | 0.40361% |
+| Coverage parameter | 56.2 | 112 |
+
+- Diploid: [summary](../results/genomescope_diploid/summary.txt), [linear plot](../results/genomescope_diploid/linear_plot.png), [log plot](../results/genomescope_diploid/log_plot.png).
+- Haploid: [summary](../results/genomescope_haploid/summary.txt), [linear plot](../results/genomescope_haploid/linear_plot.png), [log plot](../results/genomescope_haploid/log_plot.png).
+
+The diploid fit gives a point estimate of 0.464% heterozygosity, equivalent to approximately 64,700 heterozygous positions (one per 215 bp on average) under the fitted model, not a directly observed SNP count. The paired peaks and lower model-inferred read error support investigating diploidy, but model fit ranges overlap and the models assume rather than establish ploidy. A mixed culture, paralogy and other genomic complexities could contribute to the spectrum. Mapping-based estimates, allele-balance and depth assessment and potentially independent ploidy measurement are needed. The very low long-read yield is inadequate for general genome-wide phasing. See Ranallo-Benavidez et al. (2020), https://doi.org/10.1038/s41467-020-14998-3.
+
+## Deferred analyses (project paused 21 December 2026)
 
 1. Reproduce read statistics with a recorded SeqKit version; inspect Illumina FastQC reports for quality, adapter content and overrepresented sequences. Assess whether further preprocessing is needed, keeping identical paired inputs for the initial controlled comparison.
-2. Count canonical 21-mers from both mates using Jellyfish (hash size 100 million; initial setting). Examine the abundance histogram and fit GenomeScope 2.0 if interpretable. Document fitted ploidy, model fit and uncertainty; avoid interpreting mixtures or low coverage as definitive heterozygosity.
-3. Assemble paired Illumina reads de novo with SPAdes (standard isolate/genomic assembly mode, no explicit `--isolate` flag initially, automatic k-mer selection and default error correction). Run a matched hybrid assembly with `--nanopore` supplying the filtered long reads. If coverage and sample purity support explicit isolate mode, trial it in matched comparisons. Do not treat the sparse long-read dataset as sufficient for standalone long-read assembly.
+2. On resumption, review the completed GenomeScope model plots and assess independent Illumina mapping and variant allele balance, callable nuclear SNP density, depth and possible loss of heterozygosity. Consider Smudgeplot and independent ploidy assessment where appropriate.
+3. Review existing assembly outputs and BUSCO results (BUSCO was last reported running; no final results supplied). Further assembly experiments are deferred.
 4. If earlier Nanopore data become available, quantify their yield and quality, then optionally run a third assembly using a documented, appropriately filtered alternative. Do not change the Illumina inputs during this comparison.
 5. Compare contigs and scaffolds separately, recording length distributions (including a common >=500 bp threshold for comparisons), N50, total length, gap counts, BUSCO completeness and duplication with a consistent lineage/database release, Illumina coverage and mapping, and Nanopore support for any new joins. Assess contamination by taxonomy, GC and read depth; examine mitochondrial sequences separately. Do not remove contigs just for unusual GC or coverage. Decide assembly choice using structural support and completeness as well as contiguity.
 6. Establish fungal taxonomic identity (e.g. ITS/LSU and appropriately curated references), then select lineage-specific BUSCO datasets and assess possible heterozygosity/haplotigs. Confirm metadata before naming the isolate more specifically.
