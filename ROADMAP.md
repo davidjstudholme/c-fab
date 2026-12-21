@@ -1,5 +1,7 @@
 # Roadmap
 
+Primary objective: investigate heterozygosity and ploidy-related genomic patterns in C_fab; assembly is supporting evidence.
+
 - [x] Create repository and establish three input links locally.
 - [x] Quantify data yield; record initial read statistics.
 - [x] Protect data with .gitignore; version reproducible workflow and handover.
@@ -7,7 +9,9 @@
 - [ ] Reproduce SeqKit statistics and inspect FastQC; verify source preprocessing and input checksums.
 - [ ] Obtain original or adapter-trimmed pre-Filtlong Nanopore reads if possible; do not delay baseline assembly.
 - [x] Count 21-mers (Jellyfish k21 histogram generated).
-- [ ] Interpret histogram; evaluate genome size, repeat content and ploidy assumptions.
+- [ ] Interpret histogram with alternative GenomeScope models and, if appropriate, Smudgeplot; evaluate genome size, heterozygosity, repeat content and ploidy assumptions.
+- [ ] Map short reads to a same-species reference and the provisional de novo assembly; examine variant allele balance, callable heterozygous SNP density, coverage and candidate LOH windows.
+- [ ] Determine whether improved long-read sequencing is needed for haplotype phasing after short-read assessment; consider independent ploidy measurement.
 - [x] Run standard Illumina-only and hybrid SPAdes; verify recorded exact versions and commands before write-up.
 - [x] Compare Illumina isolate mode and standard assemblies; see [initial comparison](docs/assembly_comparison_2026-12-21.md).
 - [ ] Optional: test alternative long-read input if recoverable; defer hybrid isolate mode until completeness and taxonomy are evaluated.
