@@ -11,6 +11,10 @@ Investigation of heterozygosity and ploidy-related genomic patterns in the envir
 - GenomeScope 2.0 (Bioconda package 2.1.0) estimates heterozygosity of approximately **0.464% under the diploid model**, with an estimated haploid length of 13.94 Mb. The haploid model estimates 13.06 Mb. Model fit ranges overlap, so independent validation is needed; these are not direct measurements of ploidy or heterozygous SNPs.
 - Standard Illumina SPAdes is the provisional assembly baseline; hybrid and isolate-mode assemblies did not improve contiguity. No final assembly is selected.
 
+## Biological question
+
+A historical taxonomic account (Kurtzman, 2011) describes the species as heterothallic with only haploid natural isolates known at that time. A stable, genuinely heterozygous diploid isolate would therefore be scientifically interesting if confirmed. This is a working hypothesis, not an established ploidy or novelty claim. See [biological context and validation plan](docs/heterozygosity_biological_context.md).
+
 ## Results and documentation
 
 - [Validated k-mer spectrum](results/illumina_k21.histo) and [count validation](results/jellyfish_k21_validation.tsv)
