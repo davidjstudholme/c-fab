@@ -1,6 +1,6 @@
 # Handover — C_fab
 
-Updated 2026-12-18. Latest confirmed biological result: 1.869 Gb Illumina plus 3.596 Mb filtered Nanopore. No genome assembly has been run yet. Data links already exist at repository root on the Linux server.
+Updated 2026-12-21. Input yield: 1.869 Gb Illumina plus 3.596 Mb filtered Nanopore. Jellyfish k21 counting and three SPAdes assemblies (standard Illumina, Illumina isolate, standard hybrid) are complete. See [assembly comparison](docs/assembly_comparison_2026-12-21.md) for exact reported statistics. The standard Illumina assembly is the provisional baseline; biological completeness is unresolved. Next: BUSCO on the three unfiltered scaffold FASTAs using a shared compatible fungal lineage, and interpretation of the k-mer histogram. Do not rerun the completed steps below.
 
 ## First session
 
@@ -40,7 +40,7 @@ For a pre-Filtlong alternative, first record provenance and compute SeqKit stats
 
 Inspect FastQC HTML reports in work/fastqc; the k-mer histogram is results/illumina_k21.histo. Evaluate GenomeScope model fit rather than assuming ploidy. Share the read statistics, histogram, summary assembly statistics and any errors in the next discussion. Before committing, use `git status --short` and stage only intended small text outputs, not raw reads or intermediate files. The exact environment export is useful for repeatability; inspect it for any local/private URLs before publishing. Detailed log files stay local; preserve the SPAdes params/log, and summarise exact executed command/parameters in docs/methods.md without private paths.
 
-Future steps: QUAST, BUSCO, read mapping and taxonomic screening; add scripts after reviewing the assemblies. No final assembly or species determination is claimed.
+Future steps: QUAST, BUSCO, read mapping and taxonomic screening; add scripts after reviewing the assemblies. Defer hybrid isolate mode pending these assessments. No final assembly or species determination is claimed.
 
 ## Sequencing Facility documentation
 
