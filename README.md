@@ -23,6 +23,7 @@ A historical taxonomic account (Kurtzman, 2011) describes the species as heterot
 - [Read manifest](manifests/reads.tsv) and [reported read statistics](results/read_yield_reported.tsv)
 - [Initial assembly comparison](docs/assembly_comparison_2026-12-21.md)
 - [Methods and analysis record](docs/methods.md)
+- [Exeter Sequencing Facility project 12388: library preparation, sequencing and sample QC](docs/sequencing_facility_12388.md)
 - [Roadmap](ROADMAP.md) and [handover/restart point](HANDOVER.md)
 
 Run the workflow on Linux with the three input FASTQ symlinks at repository root. Raw reads, assembly FASTAs and intermediate files remain local. The repository tracks scripts, small summary tables, plots and documentation; no sequencing reads are committed.
