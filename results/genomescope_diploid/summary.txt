@@ -1,0 +1,14 @@
+GenomeScope version 2.0
+input file = results/illumina_k21.histo
+output directory = results/genomescope_diploid
+p = 2
+k = 21
+
+property                      min               max
+Homozygous (aa)               99.5281%          99.5446%
+Heterozygous (ab)             0.455383%         0.471877%
+Genome Haploid Length         13,929,555 bp     13,945,067 bp
+Genome Repeat Length          2,472,026 bp      2,474,778 bp
+Genome Unique Length          11,457,530 bp     11,470,288 bp
+Model Fit                     86.4069%          93.8397%
+Read Error Rate               0.077878%         0.077878%

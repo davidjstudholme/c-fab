@@ -1,0 +1,6 @@
+starting
+round 0 trimming to 15 trying 2p peak model... converged. score:  60050918143908.8
+round 1 trimming to 20 trying 2p peak model... converged. score:  60050918124108.5
+round 2 trimming to 25 trying 2p peak model... converged. score:  60050918065456.6
+round 3 trimming to 30 trying 2p peak model... converged. score:  60050918398980.1
+done
