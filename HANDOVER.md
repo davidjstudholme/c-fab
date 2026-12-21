@@ -1,8 +1,10 @@
 # Handover — C_fab
 
-Updated 2026-12-21. Input yield: 1.869 Gb Illumina plus 3.596 Mb filtered Nanopore. Jellyfish k21 counting and three SPAdes assemblies (standard Illumina, Illumina isolate, standard hybrid) are complete. See [assembly comparison](docs/assembly_comparison_2026-12-21.md) for exact reported statistics. The standard Illumina assembly is the provisional baseline; biological completeness is unresolved. Next: BUSCO on the three unfiltered scaffold FASTAs using a shared compatible fungal lineage, and interpretation of the k-mer histogram. Do not rerun the completed steps below.
+Updated 2026-12-21. **PAUSED at the owner's request.** Three SPAdes assemblies, validated Jellyfish k21 counting and haploid/diploid GenomeScope fits are complete. The key result is model-based evidence for heterozygosity (~0.464% assuming diploidy), not confirmation of ploidy or within-cell heterozygosity. Both GenomeScope output directories (including plots and model summaries) are preserved in commit 086be19. See [methods and results](docs/methods.md) and [assembly comparison](docs/assembly_comparison_2026-12-21.md). Standard Illumina assembly remains the provisional baseline; biological completeness is unresolved.
 
-## First session
+**Restart point:** no new analyses are required during the pause. BUSCO was last reported running; its results have not been supplied or interpreted. Retain outputs if it finishes. When resuming, inspect GenomeScope plots and BUSCO results, then test heterozygosity using Illumina mapping, allele balance, callable SNP density and depth. Recover original long reads or seek better long-read data only if needed for phasing. Preserve local reads, assemblies and logs; do not rerun completed steps.
+
+## Historical first session
 
 ```bash
 cd ~/PROJECTS/c-fab
