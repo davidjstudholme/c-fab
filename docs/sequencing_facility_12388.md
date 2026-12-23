@@ -91,7 +91,7 @@ NanoPlot summary row `12388_C_fab_PBM97466` reports the following; the CSV round
 | Bases in reads above Q10 (rounded) | 3.6 Mb |
 | Longest read (local) | 34,074 bp |
 
-The CSV header repeats "mean_read_quality"; both columns in C_fab are 22.8, so do not assume the second is a median. Relative to a ~12.3 Mb haploid reference, the filtered long reads provide only ~0.29× nominal coverage. This is a yield limitation, not evidence that the retained reads themselves have poor basecall quality. The 17 December correspondence noted problems for some high-concentration submissions, but it did not establish a sample-specific causal explanation for C_fab. Pre-Filtlong yield, library-specific input amount, barcode, and DNA integrity/preparation details are outstanding.
+The CSV header repeats "mean_read_quality"; both columns in C_fab are 22.8, so do not assume the second is a median. Relative to a ~12.3 Mb haploid reference, the filtered long reads provide only ~0.29× nominal coverage. This is a yield limitation, not evidence that the retained reads themselves have poor basecall quality. The 17 December correspondence noted problems for some high-concentration submissions, but it did not establish a sample-specific causal explanation for C_fab. Pre-Filtlong yield has now been recovered (see update below); library-specific input amount, barcode, and DNA integrity/preparation details remain outstanding.
 
 ## Facility composition reports: C_fab dataset-specific counts
 
@@ -122,6 +122,25 @@ DNA libraries for Illumina sequencing were prepared at the University of Exeter 
 - Ondov et al. 2011, Krona: BMC Bioinformatics 12:385.
 - Software versions and protocols above are from the facility project notes, not independently rerun.
 
+## Recovery of pre-Filtlong pass reads (23 December 2026)
+
+The owner recovered `12388_C_fab_PBM97466_pass.fastq.gz` from the facility and compared it with the original assembly input using `seqkit stats -a -T`. This is a basecalled pass-read FASTQ, not raw signal or all reads including failed basecalls. The filename and facility workflow indicate it precedes additional Dorado trimming and Filtlong; exact upstream pass settings are not known.
+
+| Metric | Pass reads (before additional trimming/filtering) | dtrim + Filtlong |
+|---|---:|---:|
+| Read count | 6,238 | 1,163 |
+| Bases | 4,366,680 | 3,596,372 |
+| Minimum length (bp) | 71 | 500 |
+| Mean length (bp) | 700.0 | 3,092.3 |
+| Median length (bp) | 112 | 1,875 |
+| Longest read (bp) | 34,193 | 34,074 |
+| N50 length (bp) | 3,828 | 4,851 |
+| Q20 bases (%) | 84 | 92 |
+
+Combined trimming and filtering reduced read count by 5,075 (81.36%) and bases by 770,308 (17.64%); the latter includes bases lost through trimming, so cannot be attributed entirely to removing short reads. The pre-filter reads provide only ~0.36× nominal coverage of a 12.3 Mb reference (vs ~0.29× after filtering). Consequently, recovery does not materially change the long-read phasing limitation. No additional assembly was run. Local SeqKit output for the filtered file was truncated in the terminal transcript; do not infer unreported quality fields. Exact local TSV: `results/ont_filtering_comparison.tsv`.
+
+For SRA, the minimally processed pass FASTQ is the proposed ONT file; the two facility-delivered DRAGEN-trimmed Illumina mates comprise the other experiment. All three passed gzip integrity validation and MD5 checksums were recorded by the owner (see [submission manifest](../manifests/sra_submission.tsv)). This does not establish read pairing or confirm taxonomy. BioProject/BioSample metadata, release date, upload and accessions remain pending. Preserve the filtered dataset as the assembly input, not a duplicate SRA run.
+
 ## Outstanding items (project remains paused)
 
-Recover original/unfiltered ONT and source QC, extract the remaining sample-level MultiQC/NanoPlot plot data, clarify conflicting composition subsample sizes and ONT no-hit fraction, retrieve exact commands/pass thresholds, confirm library prep dates and bead type, document DNA extraction/isolate provenance, validate input checksums and perform independent species/contamination assessment. Retain raw facility reports privately; record changes in this document when verified. No additional analysis or sequencing was undertaken as part of this documentation update.
+Retain recovered pass ONT reads and retrieve any earlier source QC, extract the remaining sample-level MultiQC/NanoPlot plot data, clarify conflicting composition subsample sizes and ONT no-hit fraction, retrieve exact commands/pass thresholds, confirm library prep dates and bead type, document DNA extraction/isolate provenance, validate input checksums and perform independent species/contamination assessment. Retain raw facility reports privately; record changes in this document when verified. No additional analysis or sequencing was undertaken as part of this documentation update.
