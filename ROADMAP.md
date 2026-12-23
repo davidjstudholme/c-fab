@@ -10,7 +10,9 @@ Primary objective: investigate heterozygosity and ploidy-related genomic pattern
 - [x] Create dedicated assembly environment; explicit export reported locally (review before publishing).
 - [x] Recover the facility's project 12388 preparation/QC records, record Illumina and Nanopore methods and C_fab-specific statistics, and reconcile core read yields with local SeqKit reports. See [facility methods and QC](docs/sequencing_facility_12388.md).
 - [ ] Confirm input checksums, retrieve remaining plot-level QC, investigate composition screening discrepancies and obtain outstanding DNA extraction/pre-filter long-read information.
-- [ ] Obtain original or adapter-trimmed pre-Filtlong Nanopore reads if possible; do not delay baseline assembly.
+- [x] Recover pre-Filtlong pass Nanopore reads and quantify trimming/filtering effects (23 December 2026).
+- [x] Validate three intended SRA gzip files and record MD5 checksums in [submission manifest](manifests/sra_submission.tsv).
+- [ ] Submit reads to SRA, confirm isolate provenance and release timing, and record BioProject/BioSample/SRR accessions (deposition preparation can proceed independently of paused analysis).
 - [x] Count and validate 21-mers (Jellyfish k21 histogram and validation committed in 6281066).
 - [x] Fit haploid and diploid GenomeScope models; archive summaries, plots and exact package version. Provisional diploid-model heterozygosity ~0.464%; see [results and caveats](docs/methods.md).
 - [ ] On resumption, assess model plots and consider Smudgeplot; independently validate heterozygosity and ploidy.
