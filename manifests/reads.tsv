@@ -1,4 +1,5 @@
 sample	platform	library	file	preprocessing_status
-C_fab	Illumina	paired-end R1	12388_C_fab_S629_R1_001.fastq.gz	facility-delivered; exact preprocessing to confirm
-C_fab	Illumina	paired-end R2	12388_C_fab_S629_R2_001.fastq.gz	facility-delivered; exact preprocessing to confirm
-C_fab	Oxford Nanopore	long reads	12388_C_fab_PBM97466_pass_dtrim_filtlong.fastq.gz	pass, dtrim and Filtlong indicated by filename; tools/settings to confirm
+C_fab	Illumina	paired-end R1	12388_C_fab_S629_R1_001.fastq.gz	facility-delivered; DRAGEN 4.4.12 demultiplexed and adapter-trimmed
+C_fab	Illumina	paired-end R2	12388_C_fab_S629_R2_001.fastq.gz	facility-delivered; DRAGEN 4.4.12 demultiplexed and adapter-trimmed
+C_fab	Oxford Nanopore	long reads	12388_C_fab_PBM97466_pass_dtrim_filtlong.fastq.gz	basecalled pass; Dorado CLI adapter trimming and Filtlong >=500 bp; completed assembly input
+C_fab	Oxford Nanopore	long reads	12388_C_fab_PBM97466_pass.fastq.gz	basecalled pass before additional trimming and Filtlong; recovered 2026-12-23; intended SRA input only
