@@ -1,0 +1,4 @@
+sample	library_id	platform	layout	file	md5	reads	bases	preprocessing
+C_fab	C_fab_Illumina	ILLUMINA	PAIRED	12388_C_fab_S629_R1_001.fastq.gz	ec1b88e4b642d2da7707122363d91816	6819866	934084524	DRAGEN-demultiplexed and adapter-trimmed; R1
+C_fab	C_fab_Illumina	ILLUMINA	PAIRED	12388_C_fab_S629_R2_001.fastq.gz	965e709653b6b8359b2c35c67bf11be5	6819866	934981138	DRAGEN-demultiplexed and adapter-trimmed; R2
+C_fab	C_fab_ONT	OXFORD_NANOPORE	SINGLE	12388_C_fab_PBM97466_pass.fastq.gz	41558a1e0a050cf3b42e9d00b8be3c4e	6238	4366680	basecalled pass reads before additional Dorado trimming and Filtlong
