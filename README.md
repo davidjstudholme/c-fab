@@ -2,7 +2,7 @@
 
 Investigation of heterozygosity and ploidy-related genomic patterns in the environmental yeast isolate C_fab, reported by the project owner as *Cyberlindnera fabianii* (see [species and reference genomes](docs/species_reference_genomes.md)). De novo assembly supports the investigation; sequence-based identity, culture purity and ploidy are not independently established.
 
-**Status: paused 21 December 2026.** Initial assemblies and validated k-mer profiling are complete.
+**Status: paused 21 December 2026.** Initial assemblies and validated k-mer profiling are complete. SRA deposition is being prepared (23 December 2026).
 
 ## Preliminary findings
 
@@ -20,7 +20,7 @@ A historical taxonomic account (Kurtzman, 2011) describes the species as heterot
 - [Validated k-mer spectrum](results/illumina_k21.histo) and [count validation](results/jellyfish_k21_validation.tsv)
 - [Diploid GenomeScope output](results/genomescope_diploid/summary.txt) and [plot](results/genomescope_diploid/linear_plot.png)
 - [Haploid GenomeScope output](results/genomescope_haploid/summary.txt) and [plot](results/genomescope_haploid/linear_plot.png)
-- [Read manifest](manifests/reads.tsv) and [reported read statistics](results/read_yield_reported.tsv)
+- [Read manifest](manifests/reads.tsv) and [SRA submission file manifest and checksums](manifests/sra_submission.tsv) and [reported read statistics](results/read_yield_reported.tsv)
 - [Initial assembly comparison](docs/assembly_comparison_2026-12-21.md)
 - [Methods and analysis record](docs/methods.md)
 - [Exeter Sequencing Facility project 12388: library preparation, sequencing and sample QC](docs/sequencing_facility_12388.md)
